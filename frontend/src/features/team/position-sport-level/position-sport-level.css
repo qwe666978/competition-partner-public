@@ -1,0 +1,36 @@
+.position-sport-level-page .el-alert--success {
+  --el-alert-text-color: #285f1e;
+  color: #285f1e;
+}
+.position-sport-level-page select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #c5d0e3;
+  border-radius: 8px;
+  color: #16345b;
+  background: #fff;
+  font: inherit;
+}
+.position-sport-level-page button:not(.el-button) {
+  min-height: 36px;
+  margin: 6px 8px 6px 0;
+  padding: 6px 12px;
+  border: 1px solid #c5d0e3;
+  border-radius: 8px;
+  color: #16345b;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.position-sport-level-page button:not(.el-button):hover:not(:disabled) {
+  background: #edf3fc;
+}
+.position-sport-level-page button:not(.el-button):disabled {
+  cursor: not-allowed;
+  color: #68768b;
+  background: #f3f5f8;
+}
+.position-sport-level-page :is(select, button, input):focus-visible {
+  outline: 2px solid #3157c8;
+  outline-offset: 3px;
+}

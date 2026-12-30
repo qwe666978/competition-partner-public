@@ -1,0 +1,50 @@
+.position-projects {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  text-align: left;
+}
+.position-projects th,
+.position-projects td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.position-projects th {
+  font-weight: 600;
+}
+.position-projects th:first-child {
+  width: 24%;
+}
+.position-projects td:last-child {
+  width: 32%;
+}
+.position-projects button {
+  max-width: 100%;
+  height: auto;
+  min-height: 40px;
+  white-space: normal;
+  text-align: left;
+}
+.position-remove {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.position-settings-page .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.position-settings-page .el-alert--success {
+  --el-alert-text-color: #285f1e;
+  color: #285f1e;
+}

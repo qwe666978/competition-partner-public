@@ -1,0 +1,136 @@
+.moderation-page {
+  padding-bottom: 55px;
+}
+.moderation-page .form-card {
+  padding: 30px 34px;
+}
+.moderation-page h2,
+.review-owner-actions h2 {
+  font-size: 18px;
+  margin: 12px 0 18px;
+}
+.moderation-page p,
+.review-owner-actions p {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.review-owner-actions,
+.review-decision,
+.review-history {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 24px;
+}
+.review-owner-actions p,
+.review-decision > p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.review-reason {
+  white-space: pre-wrap;
+  color: #983d4b !important;
+}
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px 30px;
+  margin: 24px 0;
+}
+.snapshot-grid > div {
+  min-width: 0;
+}
+.snapshot-grid dt {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.snapshot-grid dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.snapshot-wide {
+  grid-column: 1 / -1;
+}
+.review-checks {
+  border: 0;
+  padding: 0;
+  margin: 20px 0;
+}
+.review-checks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 15px 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.review-checks input {
+  margin-top: 5px;
+  accent-color: var(--brand);
+}
+.review-reason-label {
+  display: block;
+  margin: 28px 0 14px;
+  font-size: 13px;
+}
+.review-reason-label textarea {
+  margin-top: 10px;
+  resize: vertical;
+}
+.review-history ol {
+  padding-left: 20px;
+}
+.review-history li {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 8px 0;
+}
+.review-history li p {
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.public-competition-list article {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.public-competition-list article:first-child {
+  padding-top: 0;
+}
+.public-competition-list h2 a {
+  color: var(--brand);
+}
+.public-competition-list p,
+.public-competition-list small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.notification-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.notification-list li {
+  padding: 24px 18px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.notification-list li.unread {
+  background: #f5f8ff;
+  border-left: 3px solid var(--brand);
+}
+.notification-list small {
+  color: var(--muted);
+}
+.notification-list p {
+  white-space: pre-wrap;
+}
+.notification-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 15px;
+}

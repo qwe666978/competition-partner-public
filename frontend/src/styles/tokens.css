@@ -1,0 +1,10 @@
+:root {
+  --brand: #2856d9;
+  --ink: #21324f;
+  --muted: #78869d;
+  --line: #e6ebf3;
+  --page: #f8fafdfb;
+  --el-color-primary: #2856d9;
+  --el-border-radius-base: 7px;
+  --el-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}

@@ -1,0 +1,3 @@
+ALTER TABLE users
+    ADD COLUMN security_version BIGINT NOT NULL DEFAULT 0,
+    ADD CONSTRAINT ck_users_security_version CHECK (security_version >= 0);

@@ -1,0 +1,241 @@
+.team-content {
+  max-width: 880px;
+}
+.team-actions .navigation-group__items,
+.team-actions .navigation-group__items > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  align-items: center;
+}
+.team-actions .navigation-group__items > p {
+  margin: 0;
+}
+.team-actions .navigation-group__items a:not(.button-link) {
+  color: var(--brand);
+  padding: 8px 6px;
+}
+.team-actions .navigation-group__items a:hover {
+  text-decoration: underline;
+}
+.team-detail-page .breadcrumb,
+.team-detail-page .page-title-row p,
+.team-closure-page .breadcrumb,
+.team-closure-page .page-title-row p {
+  color: #586b88;
+}
+.team-detail-page .el-alert--success.is-light,
+.team-closure-page .el-alert--success.is-light {
+  --el-color-success: #397528;
+}
+.team-dissolution-form {
+  padding-top: 28px;
+  border-top: 1px solid var(--line, #d9e0ec);
+}
+.team-dissolution-form p {
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+}
+.team-dissolution-form .el-button--danger {
+  --el-button-bg-color: #bd302d;
+  --el-button-border-color: #bd302d;
+  --el-button-hover-bg-color: #a62623;
+  --el-button-hover-border-color: #a62623;
+  --el-button-active-bg-color: #90201d;
+  --el-button-active-border-color: #90201d;
+}
+.team-content h2,
+.team-text {
+  overflow-wrap: anywhere;
+}
+.team-text {
+  white-space: pre-wrap;
+  max-width: 72ch;
+}
+.team-form {
+  margin: 28px 0 20px;
+}
+.team-form fieldset {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.team-form legend {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 0 0 12px;
+}
+.team-form input:not([type='checkbox']):not([type='radio']),
+.team-form textarea {
+  width: 100%;
+  border: 1px solid var(--line, #d9e0ec);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--ink);
+  background: var(--surface, #fff);
+}
+.membership-content {
+  max-width: 960px;
+}
+.captain-transfer-page .breadcrumb,
+.captain-transfer-page .page-title-row p {
+  color: #586b88;
+}
+.captain-transfer-page .el-alert--success.is-light {
+  --el-color-success: #397528;
+}
+.transfer-version {
+  white-space: nowrap;
+}
+.membership-list {
+  padding-left: 24px;
+}
+.membership-list li {
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+.membership-list h2 {
+  margin-bottom: 6px;
+}
+.membership-content h2,
+.membership-content h3 {
+  overflow-wrap: anywhere;
+}
+.membership-content h3 {
+  margin-top: 28px;
+}
+.membership-content select {
+  width: min(100%, 400px);
+  padding: 12px;
+  color: var(--ink);
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #d9e0ec);
+  border-radius: 8px;
+}
+.membership-content select:focus-visible {
+  outline: 3px solid #7396ff;
+  outline-offset: 3px;
+}
+.membership-content .team-form .el-button--danger {
+  --el-button-bg-color: #bd302d;
+  --el-button-border-color: #bd302d;
+  --el-button-hover-bg-color: #a62623;
+  --el-button-hover-border-color: #a62623;
+  --el-button-active-bg-color: #90201d;
+  --el-button-active-border-color: #90201d;
+}
+.membership-table {
+  table-layout: fixed;
+  width: 100%;
+}
+.membership-table th,
+.membership-table td {
+  overflow-wrap: anywhere;
+}
+.team-form input:focus-visible,
+.team-form textarea:focus-visible {
+  outline: 3px solid #7396ff;
+  outline-offset: 3px;
+}
+.team-form fieldset:disabled {
+  opacity: 0.7;
+}
+.team-confirm {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.team-form .el-button {
+  justify-self: start;
+  margin-top: 8px;
+}
+.submission-history {
+  list-style: none;
+  padding: 0;
+}
+.submission-page .form-card + .form-card {
+  margin-top: 20px;
+}
+.submission-history li,
+.snapshot-position {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line, #d9e0ec);
+  overflow-wrap: anywhere;
+}
+.submission-pagination {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+.recruitment-snapshot h3 {
+  margin: 24px 0 10px;
+}
+.recruitment-snapshot h4 {
+  margin: 8px 0 12px;
+}
+.recruitment-assignment-info {
+  margin: 0 0 22px;
+}
+.recruitment-review-queue .draft-table td:first-child {
+  max-width: 38ch;
+  overflow-wrap: anywhere;
+}
+.readiness-panel {
+  margin-top: 28px;
+}
+.recruitment-decision {
+  margin-top: 28px;
+}
+.readiness-panel h3 {
+  margin: 24px 0 10px;
+}
+.readiness-panel li {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.invitation-page .breadcrumb,
+.invitation-page .page-title-row p {
+  color: #586b88;
+}
+.invitation-page .el-alert--success.is-light {
+  --el-color-success: #397528;
+}
+.invitation-offer {
+  max-width: 72ch;
+}
+.invitation-offer li {
+  margin: 18px 0;
+}
+
+.team-request-filters {
+  margin-bottom: 24px;
+}
+.team-request-filters fieldset {
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.team-request-filters legend {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.team-request-filters select {
+  min-width: 240px;
+  border: 1px solid var(--border-color, #dcdfe6);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: inherit;
+  background: white;
+  font: inherit;
+}
+.team-request-filters p {
+  margin-top: 12px;
+}

@@ -1,0 +1,30 @@
+.level-settings-page .el-alert--success {
+  --el-alert-text-color: #285f1e;
+  color: #285f1e;
+}
+.level-settings-page .el-alert--error {
+  --el-alert-text-color: #9c2929;
+  color: #9c2929;
+}
+.level-settings-page .level-saved {
+  margin: 20px 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.level-settings-page .level-catalog-heading {
+  margin: 24px 0 12px;
+}
+.level-settings-page h3 {
+  font-size: 17px;
+  margin: 0;
+}
+.level-settings-page #level-scale,
+.level-settings-page #level-index {
+  width: 100%;
+  max-width: 720px;
+  margin-bottom: 18px;
+}
+.level-settings-page .sport-settings-section label:not(.sport-check) {
+  display: block;
+  margin-top: 14px;
+}

@@ -1,0 +1,25 @@
+ALTER TABLE experiences ADD UNIQUE KEY uq_experience_owner_context(id,owner_id);
+CREATE TABLE experience_revision_team_links (
+ experience_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ revision_no BIGINT NOT NULL,
+ owner_id BIGINT NOT NULL,
+ membership_id BIGINT NOT NULL,
+ team_id BIGINT NOT NULL,
+ scope_id BIGINT NOT NULL,
+ competition_revision_id BIGINT NOT NULL,
+ team_name VARCHAR(100) NOT NULL,
+ competition_title VARCHAR(160) NOT NULL,
+ category_code VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ joined_at DATETIME(6) NOT NULL,
+ left_at_snapshot DATETIME(6) NULL,
+ linked_at DATETIME(6) NOT NULL,
+ source_type VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'SITE_MEMBERSHIP',
+ PRIMARY KEY(experience_id,revision_no),
+ FOREIGN KEY(experience_id,revision_no) REFERENCES experience_revisions(experience_id,revision_no) ON DELETE CASCADE,
+ FOREIGN KEY(experience_id,owner_id) REFERENCES experiences(id,owner_id) ON DELETE CASCADE,
+ FOREIGN KEY(membership_id,scope_id,owner_id,team_id) REFERENCES team_memberships(id,scope_id,user_id,team_id),
+ FOREIGN KEY(competition_revision_id,scope_id) REFERENCES competition_revisions(id,scope_id),
+ FOREIGN KEY(category_code) REFERENCES categories(code),
+ CHECK(source_type='SITE_MEMBERSHIP'),
+ CHECK(left_at_snapshot IS NULL OR left_at_snapshot>=joined_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

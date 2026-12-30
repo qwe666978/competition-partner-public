@@ -1,0 +1,217 @@
+{
+  "kind": "DESIGN_REFERENCE_ONLY",
+  "threshold": 0.6,
+  "weights": {
+    "general": {
+      "S": 0.35,
+      "T": 0.25,
+      "G": 0.15,
+      "E": 0.1,
+      "L": 0.1,
+      "P": 0.05
+    },
+    "sport": {
+      "T": 0.3,
+      "Rpos": 0.25,
+      "V": 0.2,
+      "Venu": 0.15,
+      "G": 0.1
+    },
+    "esport": {
+      "T": 0.35,
+      "Rpos": 0.25,
+      "Rank": 0.2,
+      "G": 0.15,
+      "C": 0.05
+    }
+  },
+  "cases": [
+    {
+      "coverage": 1,
+      "strategy": "general",
+      "score": 68,
+      "features": {
+        "T": 0.5,
+        "P": 0.5,
+        "S": 0.8,
+        "G": 1,
+        "L": 1,
+        "E": 0
+      },
+      "group": "RANKED",
+      "id": "general-known",
+      "hard": "PASS"
+    },
+    {
+      "coverage": 0.9,
+      "strategy": "general",
+      "score": 68,
+      "features": {
+        "T": 0.5,
+        "P": 0.5,
+        "S": 0.8,
+        "G": 1,
+        "L": 1,
+        "E": null
+      },
+      "group": "RANKED",
+      "id": "general-missing-experience",
+      "hard": "PASS"
+    },
+    {
+      "coverage": 0,
+      "strategy": "general",
+      "score": null,
+      "features": {},
+      "group": "INSUFFICIENT_PROFILE",
+      "id": "empty",
+      "hard": "PASS"
+    },
+    {
+      "coverage": 1,
+      "strategy": "general",
+      "score": 0,
+      "features": {
+        "T": 0,
+        "P": 0,
+        "S": 0,
+        "G": 0,
+        "L": 0,
+        "E": 0
+      },
+      "group": "RANKED",
+      "id": "known-zero",
+      "hard": "PASS"
+    },
+    {
+      "coverage": 0.6,
+      "strategy": "general",
+      "score": 60,
+      "features": {
+        "T": 1,
+        "S": 1
+      },
+      "group": "RANKED",
+      "id": "threshold-exact",
+      "hard": "PASS"
+    },
+    {
+      "coverage": 0.55,
+      "strategy": "general",
+      "score": null,
+      "features": {
+        "G": 1,
+        "S": 1,
+        "P": 1
+      },
+      "group": "INSUFFICIENT_PROFILE",
+      "id": "threshold-below",
+      "hard": "PASS"
+    },
+    {
+      "coverage": 0.75,
+      "strategy": "general",
+      "score": 75,
+      "features": {
+        "G": 1,
+        "S": 1,
+        "T": 1
+      },
+      "group": "RANKED",
+      "id": "no-renormalization",
+      "hard": "PASS"
+    },
+    {
+      "coverage": 1,
+      "strategy": "sport",
+      "score": 50,
+      "features": {
+        "Venu": 0.5,
+        "G": 0.5,
+        "V": 0.5,
+        "Rpos": 0.5,
+        "T": 0.5
+      },
+      "group": "RANKED",
+      "id": "sport-known",
+      "hard": "PASS"
+    },
+    {
+      "coverage": 0.85,
+      "strategy": "sport",
+      "score": 85,
+      "features": {
+        "G": 1,
+        "V": 1,
+        "Rpos": 1,
+        "T": 1
+      },
+      "group": "RANKED",
+      "id": "sport-missing-venue",
+      "hard": "PASS"
+    },
+    {
+      "coverage": 1,
+      "strategy": "esport",
+      "score": 50,
+      "features": {
+        "C": 0.5,
+        "G": 0.5,
+        "Rank": 0.5,
+        "Rpos": 0.5,
+        "T": 0.5
+      },
+      "group": "RANKED",
+      "id": "esport-known",
+      "hard": "PASS"
+    },
+    {
+      "coverage": 0.8,
+      "strategy": "esport",
+      "score": 80,
+      "features": {
+        "C": 1,
+        "G": 1,
+        "Rpos": 1,
+        "T": 1
+      },
+      "group": "RANKED",
+      "id": "esport-missing-rank",
+      "hard": "PASS"
+    },
+    {
+      "coverage": 1,
+      "strategy": "general",
+      "score": null,
+      "features": {
+        "T": 1,
+        "P": 1,
+        "S": 1,
+        "G": 1,
+        "L": 1,
+        "E": 1
+      },
+      "group": "NEEDS_CONFIRMATION",
+      "id": "unknown-hard",
+      "hard": "UNKNOWN"
+    },
+    {
+      "coverage": 0,
+      "strategy": "general",
+      "score": null,
+      "features": {},
+      "group": "EXCLUDED",
+      "id": "failed-hard",
+      "hard": "FAIL"
+    },
+    {
+      "coverage": 0,
+      "strategy": "unsupported",
+      "score": null,
+      "features": {},
+      "group": "DOMAIN_UNSUPPORTED",
+      "id": "unsupported",
+      "hard": "PASS"
+    }
+  ]
+}

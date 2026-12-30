@@ -1,0 +1,22 @@
+CREATE TABLE review_cooperation_windows (
+ team_id BIGINT NOT NULL, scope_id BIGINT NOT NULL,
+ user_low_id BIGINT NOT NULL, user_high_id BIGINT NOT NULL,
+ low_membership_id BIGINT NOT NULL, high_membership_id BIGINT NOT NULL,
+ source_revision_id BIGINT NOT NULL, source_ends_at DATETIME(6) NULL,
+ team_ended_at DATETIME(6) NULL, policy_version VARCHAR(32) NOT NULL,
+ overlap_micros BIGINT NOT NULL, threshold_reached_at DATETIME(6) NOT NULL,
+ termination_at DATETIME(6) NOT NULL, opens_at DATETIME(6) NOT NULL,
+ closes_at DATETIME(6) NOT NULL, prepared_by BIGINT NOT NULL, prepared_at DATETIME(6) NOT NULL,
+ PRIMARY KEY(team_id,user_low_id,user_high_id),
+ FOREIGN KEY(team_id,scope_id) REFERENCES teams(id,scope_id),
+ FOREIGN KEY(source_revision_id,scope_id) REFERENCES competition_revisions(id,scope_id),
+ FOREIGN KEY(low_membership_id,scope_id,user_low_id,team_id) REFERENCES team_memberships(id,scope_id,user_id,team_id),
+ FOREIGN KEY(high_membership_id,scope_id,user_high_id,team_id) REFERENCES team_memberships(id,scope_id,user_id,team_id),
+ FOREIGN KEY(prepared_by) REFERENCES users(id),
+ CHECK(user_low_id<user_high_id),
+ CHECK(prepared_by IN (user_low_id,user_high_id)),
+ CHECK(policy_version='P10_V1'),CHECK(overlap_micros>=604800000000),
+ CHECK(threshold_reached_at<=termination_at AND termination_at<=prepared_at),
+ CHECK(opens_at=DATE_ADD(termination_at,INTERVAL 48 HOUR)),
+ CHECK(closes_at=DATE_ADD(termination_at,INTERVAL 30 DAY))
+) ENGINE=InnoDB;

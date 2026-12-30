@@ -1,0 +1,92 @@
+import { beforeEach, expect, it, vi } from 'vitest'
+import { http } from '../../../api/http'
+import { sportCatalogApi as api, validCommand, type AdminSport } from './api'
+vi.mock('../../../api/http', async (original) => ({
+  ...(await original<typeof import('../../../api/http')>()),
+  http: { get: vi.fn(), post: vi.fn(), put: vi.fn() },
+}))
+const entry: AdminSport = { id: '8', code: 'SYNTH', name: '合成项目', enabled: false, version: 1 }
+const response = (data: unknown) => ({ data: { data } })
+beforeEach(() => vi.resetAllMocks())
+it('bounded admin reads and exact safe versions, string IDs and no private fields', async () => {
+  vi.mocked(http.get).mockResolvedValue(response({ items: [entry], page: 2, size: 20, total: 21 }))
+  expect((await api.list(2, '合成')).items).toEqual([entry])
+  expect(http.get).toHaveBeenCalledExactlyOnceWith('/admin/matching-sports', {
+    params: { page: 2, size: 20, keyword: '合成' },
+  })
+})
+it.each([
+  { ...entry, id: 8 },
+  { ...entry, version: 0 },
+  { ...entry, version: Number.MAX_SAFE_INTEGER + 1 },
+  { ...entry, enabled: 'false' },
+  { ...entry, actorId: '1' },
+  { ...entry, name: '隐藏\u200b' },
+])('malformed row fails closed %#', async (value) => {
+  vi.mocked(http.get).mockResolvedValue(response({ items: [value], page: 1, size: 20, total: 1 }))
+  await expect(api.list(1, '')).rejects.toThrow('响应无法核对')
+})
+it.each([
+  { items: [entry, entry], page: 1, size: 20, total: 2 },
+  { items: [], page: 2, size: 20, total: 0 },
+  { items: [], page: 1, size: 20, total: -1 },
+])('invalid page rejected %#', async (value) => {
+  vi.mocked(http.get).mockResolvedValue(response(value))
+  await expect(api.list(1, '')).rejects.toThrow('响应无法核对')
+})
+it('create has no actor or enabled grant; canonical name and reason only', async () => {
+  vi.mocked(http.post).mockResolvedValue(response(entry))
+  await api.write({ kind: 'create', code: 'SYNTH', name: ' 合成项目 ', reason: ' 人工核对 ' })
+  expect(http.post).toHaveBeenCalledExactlyOnceWith('/admin/matching-sports', {
+    code: 'SYNTH',
+    name: '合成项目',
+    reason: '人工核对',
+  })
+})
+it('rename and state send expected versions, never code or identity', async () => {
+  vi.mocked(http.put)
+    .mockResolvedValueOnce(response({ ...entry, name: '改名', version: 2 }))
+    .mockResolvedValueOnce(response({ ...entry, enabled: true, version: 2 }))
+  await api.write({ kind: 'name', sport: entry, name: '改名', reason: '核对' })
+  expect(http.put).toHaveBeenNthCalledWith(1, '/admin/matching-sports/8/name', {
+    expectedVersion: 1,
+    name: '改名',
+    reason: '核对',
+  })
+  await api.write({ kind: 'state', sport: entry, enabled: true, reason: '核对' })
+  expect(http.put).toHaveBeenNthCalledWith(2, '/admin/matching-sports/8/state', {
+    expectedVersion: 1,
+    enabled: true,
+    reason: '核对',
+  })
+})
+it.each([
+  { ...entry, enabled: true },
+  { ...entry, version: 2 },
+  { ...entry, code: 'OTHER' },
+])('successful create receipt must match intent %#', async (value) => {
+  vi.mocked(http.post).mockResolvedValue(response(value))
+  await expect(
+    api.write({ kind: 'create', code: 'SYNTH', name: '合成项目', reason: '核对' }),
+  ).rejects.toThrow('响应无法核对')
+})
+it('unsafe versions, unchanged commands, invalid codes or names cannot write', async () => {
+  expect(validCommand({ kind: 'name', sport: entry, name: entry.name, reason: '核对' })).toBe(false)
+  expect(validCommand({ kind: 'state', sport: entry, enabled: false, reason: '核对' })).toBe(false)
+  await expect(
+    api.write({
+      kind: 'name',
+      sport: { ...entry, version: Number.MAX_SAFE_INTEGER },
+      name: '改名',
+      reason: '核对',
+    }),
+  ).rejects.toThrow()
+  await expect(
+    api.write({ kind: 'create', code: 'lower', name: '合成', reason: '核对' }),
+  ).rejects.toThrow()
+  await expect(
+    api.write({ kind: 'create', code: 'OK', name: '合成\n隐藏', reason: '核对' }),
+  ).rejects.toThrow()
+  expect(http.put).not.toHaveBeenCalled()
+  expect(http.post).not.toHaveBeenCalled()
+})

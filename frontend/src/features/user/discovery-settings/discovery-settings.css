@@ -1,0 +1,57 @@
+.discovery-settings-form {
+  padding: 28px 34px;
+}
+.discovery-settings-form h2 {
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+.discovery-settings-note {
+  color: #4b5e7b;
+  max-width: 75ch;
+  margin-bottom: 14px;
+}
+.discovery-settings-controls {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  margin: 25px 0 0;
+}
+.discovery-settings-controls legend {
+  font-weight: 600;
+  padding-right: 14px;
+}
+.discovery-settings-controls label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  width: fit-content;
+}
+.discovery-settings-controls input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+.discovery-settings-controls input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+}
+.discovery-settings-confirm {
+  margin-top: 22px;
+}
+.discovery-settings-controls:disabled label {
+  cursor: default;
+  opacity: 0.65;
+}
+.discovery-settings-draft {
+  color: #4b5e7b;
+  margin-top: 12px;
+}
+.discovery-settings-footer {
+  margin-top: 18px;
+}
+.discovery-settings-links {
+  display: flex;
+  gap: 24px;
+}

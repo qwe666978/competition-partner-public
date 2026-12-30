@@ -1,0 +1,71 @@
+.personal-cooperation-form {
+  max-width: 960px;
+  padding: 28px 34px;
+}
+.personal-cooperation-form h2 {
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+.personal-cooperation-note {
+  color: #4b5e7b;
+  max-width: 75ch;
+  margin: 14px 0;
+}
+.personal-cooperation-form fieldset {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  margin-top: 25px;
+  min-width: 0;
+}
+.personal-cooperation-form legend {
+  font-weight: 600;
+  padding-right: 14px;
+}
+.personal-cooperation-label {
+  display: grid;
+  gap: 10px;
+  max-width: 560px;
+}
+.personal-cooperation-label select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  color: var(--ink);
+  font: inherit;
+}
+.personal-cooperation-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  width: fit-content;
+  cursor: pointer;
+}
+.personal-cooperation-check input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+.personal-cooperation-form input:focus-visible,
+.personal-cooperation-form select:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+}
+.personal-cooperation-confirm {
+  margin-top: 24px;
+}
+.personal-cooperation-form fieldset:disabled {
+  opacity: 0.65;
+}
+.personal-cooperation-validation {
+  color: #a72b2b;
+  max-width: 75ch;
+}
+.personal-cooperation-footer {
+  margin-top: 24px;
+}

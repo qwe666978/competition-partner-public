@@ -1,0 +1,19 @@
+package com.competitionpartner.modules.user.mapper;
+
+import com.competitionpartner.modules.user.dto.PersonalCooperationDtos.Mode;
+import java.time.Instant;
+import org.apache.ibatis.annotations.*;
+
+@Mapper
+public interface PersonalCooperationMapper {
+    record Stored(long version,Mode mode,boolean useForMatching,boolean displaySummary) {}
+    @Select("SELECT version,mode,use_for_matching,display_summary FROM user_cooperation_preferences WHERE user_id=#{actor}")
+    Stored read(long actor);
+    @Insert("INSERT INTO user_cooperation_preferences(user_id,version,mode,use_for_matching,display_summary,updated_at) VALUES(#{actor},#{s.version},#{s.mode},#{s.useForMatching},#{s.displaySummary},#{now})")
+    void insert(@Param("actor") long actor,@Param("s") Stored stored,@Param("now") Instant now);
+    @Update("UPDATE user_cooperation_preferences SET version=#{s.version},mode=#{s.mode},use_for_matching=#{s.useForMatching},display_summary=#{s.displaySummary},updated_at=#{now} WHERE user_id=#{actor} AND version=#{expected}")
+    int update(@Param("actor") long actor,@Param("expected") long expected,@Param("s") Stored stored,@Param("now") Instant now);
+    // Keep only the grant choices and whether content changed; do not copy private mode history.
+    @Insert("INSERT INTO user_cooperation_preference_events(user_id,version,mode_changed,use_for_matching,display_summary,created_at) VALUES(#{actor},#{s.version},#{changed},#{s.useForMatching},#{s.displaySummary},#{now})")
+    void event(@Param("actor") long actor,@Param("s") Stored stored,@Param("changed") boolean changed,@Param("now") Instant now);
+}

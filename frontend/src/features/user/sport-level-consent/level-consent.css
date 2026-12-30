@@ -1,0 +1,20 @@
+.level-consent-page .el-alert--success {
+  --el-alert-text-color: #285f1e;
+  color: #285f1e;
+}
+.level-consent-page .el-alert--warning {
+  --el-alert-text-color: #78501b;
+  color: #78501b;
+}
+.level-consent-page .el-alert--error {
+  --el-alert-text-color: #9c2929;
+  color: #9c2929;
+}
+.level-consent-page .el-alert--info {
+  --el-alert-text-color: #40536f;
+  color: #40536f;
+}
+.level-consent-page :is(input, button, a):focus-visible {
+  outline: 2px solid #3157c8;
+  outline-offset: 3px;
+}

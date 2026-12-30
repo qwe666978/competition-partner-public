@@ -1,0 +1,20 @@
+CREATE TABLE experience_evidence (
+ id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+ experience_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ revision_no BIGINT NOT NULL,
+ owner_id BIGINT NOT NULL,
+ award_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
+ media_type VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ byte_size BIGINT NOT NULL,
+ sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ request_key VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ request_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ created_at DATETIME(6) NOT NULL,
+ UNIQUE(experience_id,request_key),
+ INDEX(experience_id,revision_no,created_at),
+ FOREIGN KEY(experience_id,revision_no) REFERENCES experience_revisions(experience_id,revision_no),
+ FOREIGN KEY(experience_id,owner_id) REFERENCES experiences(id,owner_id),
+ FOREIGN KEY(experience_id,revision_no,award_id) REFERENCES experience_revision_awards(experience_id,revision_no,award_id),
+ CHECK(byte_size BETWEEN 1 AND 10485760),
+ CHECK(media_type IN ('application/pdf','image/jpeg','image/png'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

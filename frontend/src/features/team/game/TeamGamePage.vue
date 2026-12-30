@@ -1,0 +1,187 @@
+<script setup lang="ts">
+import { RouterLink } from 'vue-router'
+import { ElButton } from 'element-plus'
+import ReadState from '../../competition/moderation/ReadState.vue'
+import FeedbackAlert from '../../../components/FeedbackAlert.vue'
+import { useTeamGameEditor } from './useTeamGameEditor'
+import '../team.css'
+import './team-game.css'
+const {
+  id,
+  session,
+  data,
+  loading,
+  error,
+  status,
+  retry,
+  mode,
+  gameId,
+  confirmed,
+  busy,
+  saved,
+  feedback,
+  discard,
+  uncertain,
+  page,
+  search,
+  catalog,
+  catalogData,
+  catalogLoading,
+  catalogError,
+  catalogStatus,
+  selected,
+  gamesDomain,
+  coherent,
+  ready,
+  dirty,
+  valid,
+  disabled,
+  chooseMode,
+  chooseGame,
+  find,
+  readCurrent,
+  requestReload,
+  save,
+} = useTeamGameEditor()
+</script>
+<template>
+  <div class="page-container account-page">
+    <div class="breadcrumb">
+      <RouterLink :to="`/account/teams/${id}`">团队详情</RouterLink><span>/</span
+      ><span>团队游戏要求</span>
+    </div>
+    <div class="page-title-row">
+      <div>
+        <h1>团队游戏要求</h1>
+        <p>当前队长选择本队招募游戏，保存到私有工作稿。</p>
+      </div>
+      <ElButton :disabled="busy || loading" @click="requestReload">重新读取团队游戏要求</ElButton>
+    </div>
+    <FeedbackAlert
+      :message="feedback"
+      :type="
+        feedback.startsWith('团队游戏要求已保存') || feedback.startsWith('原请求回执已恢复')
+          ? 'success'
+          : saved
+            ? 'warning'
+            : 'error'
+      "
+    />
+    <section v-if="discard" class="form-card team-content" role="alert">
+      <p>重新读取会放弃本页未保存选择和未确认请求，是否继续？</p>
+      <ElButton :disabled="busy" @click="readCurrent">确认放弃并重新读取</ElButton
+      ><ElButton @click="discard = false">保留本页选择</ElButton>
+    </section>
+    <ReadState
+      :loading="loading || session.loading"
+      :error="error || session.error"
+      :status="status"
+      :login="!session.user && !session.error"
+      @retry="session.user ? requestReload() : retry()"
+    >
+      <section v-if="data" class="form-card team-content game-settings-section">
+        <h2>{{ data.team.name }}</h2>
+        <p>读取时团队版本 {{ data.draft.teamVersion }} · {{ data.draft.reviewStatus }}</p>
+        <p>
+          与招募正文、岗位及时间共用团队版本。保存不会公开或自动送审，也不会暂停旧已审招募；提交复审时才暂停。
+        </p>
+        <p v-if="!coherent" role="alert">两次读取的团队版本或状态不一致，请重新读取后再编辑。</p>
+        <p v-else-if="!ready" role="status">
+          当前团队、来源、截止或审核状态不支持此保存；待审须先撤回，已审须先明确开启招募修订。{{
+            data.sourceError
+          }}
+        </p>
+        <p v-if="!gamesDomain" role="status">
+          仅电竞领域可指定项目；若保留了过时声明，可明确选择未填写清空。
+        </p>
+        <p>
+          已保存游戏：{{ data.draft.gameRequirement.game?.name ?? '未填写'
+          }}<span v-if="data.draft.gameRequirement.game?.enabled === false">（当前已停用）</span>
+        </p>
+        <form class="team-form" @submit.prevent="save(false)">
+          <fieldset :disabled="disabled">
+            <legend>本次项目声明</legend>
+            <label for="team-game-mode">声明方式</label
+            ><select id="team-game-mode" :value="mode" @change="chooseMode">
+              <option value="UNKNOWN">未填写</option>
+              <option value="SELECTED" :disabled="!gamesDomain">指定一个游戏</option>
+            </select>
+            <div v-if="mode === 'SELECTED'" class="game-catalog">
+              <p v-if="selected?.enabled === false" role="alert">
+                所选项目当前已停用，请改选启用项目或清空声明。
+              </p>
+              <div class="game-search">
+                <label for="team-game-search">查找启用项目</label
+                ><input
+                  id="team-game-search"
+                  v-model="search"
+                  maxlength="60"
+                  @keydown.enter.prevent="find"
+                /><ElButton :disabled="catalogLoading" @click="find">查找项目</ElButton>
+              </div>
+              <ReadState
+                :loading="catalogLoading"
+                :error="catalogError"
+                :status="catalogStatus"
+                @retry="catalog.reload"
+              >
+                <template v-if="catalogData"
+                  ><label for="team-game-id">游戏要求</label
+                  ><select id="team-game-id" :value="gameId ?? ''" @change="chooseGame">
+                    <option value="">请选择项目</option>
+                    <option
+                      v-if="selected && !catalogData.items.some((s) => s.id === selected?.id)"
+                      :value="selected.id"
+                      :disabled="!selected.enabled"
+                    >
+                      {{ selected.name }}{{ selected.enabled ? '（已选）' : '（已停用）' }}
+                    </option>
+                    <option v-for="s in catalogData.items" :key="s.id" :value="s.id">
+                      {{ s.name }}
+                    </option>
+                  </select>
+                  <p v-if="!catalogData.items.length" role="status">
+                    没有可选择的启用项目，可调整搜索或保存未填写；不会自动指定。
+                  </p>
+                  <div class="game-pagination">
+                    <ElButton :disabled="page <= 1 || catalogLoading" @click="page--"
+                      >上一页项目</ElButton
+                    ><span>第 {{ page }} 页</span
+                    ><ElButton
+                      :disabled="page * 20 >= catalogData.total || catalogLoading"
+                      @click="page++"
+                      >下一页项目</ElButton
+                    >
+                  </div></template
+                >
+              </ReadState>
+            </div>
+            <p v-if="dirty" role="status">本页有未保存的项目声明。</p>
+            <label class="game-check"
+              ><input
+                id="team-game-confirm"
+                v-model="confirmed"
+                type="checkbox"
+                :disabled="!dirty || !valid"
+              />确认保存本次团队游戏要求</label
+            >
+          </fieldset>
+          <ElButton
+            type="primary"
+            native-type="submit"
+            :disabled="disabled || !confirmed || !dirty || !valid"
+            :loading="busy"
+            >保存团队游戏要求</ElButton
+          >
+        </form>
+        <div v-if="uncertain" role="alert">
+          <p>原请求已固定，恢复回执不会恢复旧内容或覆盖当前新状态。</p>
+          <ElButton :disabled="busy || loading" @click="save(true)">恢复原请求回执</ElButton>
+        </div>
+        <p>
+          仅声明团队游戏要求，不读取个人游戏意愿，不自动入队，也不代表平台、区服、赛季段位、位置或训练时间条件已满足。审核快照保留提交时名称；当前启用状态由服务端复核。
+        </p>
+      </section>
+    </ReadState>
+  </div>
+</template>

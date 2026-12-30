@@ -1,0 +1,62 @@
+.candidates-page .candidate-disclosure,
+.candidate-results > p {
+  max-width: 75ch;
+}
+.candidate-filters {
+  display: flex;
+  align-items: end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.candidate-filters label {
+  display: grid;
+  gap: 8px;
+  min-width: 220px;
+}
+.candidate-filters select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface, white);
+  color: inherit;
+}
+.candidate-filters select:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.candidate-results {
+  max-width: 960px;
+  overflow-wrap: anywhere;
+}
+.candidate-list {
+  list-style: none;
+  padding: 0;
+  margin-block: 24px;
+}
+.candidate-list li {
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+.candidate-list h3 {
+  margin: 0 0 8px;
+}
+.candidate-list nav,
+.candidate-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.candidate-links {
+  margin-block: 24px;
+}
+.candidate-time {
+  color: #526179;
+  font-variant-numeric: tabular-nums;
+}
+.candidate-team {
+  font-weight: 600;
+}
+.candidate-empty {
+  padding-block: 20px;
+}

@@ -1,0 +1,31 @@
+.matching-preview-page .preview-result {
+  max-width: 880px;
+  overflow-wrap: anywhere;
+}
+.preview-result p {
+  max-width: 75ch;
+}
+.preview-result dl {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 12px 20px;
+  margin-block: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.preview-result dd {
+  margin: 0;
+}
+.preview-result dt {
+  color: #526179;
+}
+.preview-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-block: 24px;
+}
+.preview-privacy-note {
+  max-width: 75ch;
+  color: var(--ink);
+  line-height: 1.8;
+}

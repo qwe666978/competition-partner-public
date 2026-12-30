@@ -1,0 +1,25 @@
+.team-venue-page .team-venue-city-options {
+  padding-left: 0;
+  list-style: none;
+}
+.team-venue-page .team-venue-city-options li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block: 10px;
+}
+.team-venue-page .team-content {
+  overflow-wrap: anywhere;
+}
+.team-venue-page fieldset {
+  min-width: 0;
+}
+.team-venue-page .el-alert--success {
+  --el-alert-text-color: #285615;
+  color: #285615;
+}
+.team-venue-page .el-alert--error {
+  --el-alert-text-color: #a52727;
+  color: #a52727;
+}

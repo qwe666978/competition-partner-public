@@ -1,0 +1,150 @@
+.sport-catalog-page {
+  max-width: 1160px;
+}
+.sport-catalog-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.sport-catalog-page > p {
+  max-width: 75ch;
+  margin: 16px 0 28px;
+}
+.sport-catalog-page .form-card {
+  margin: 24px 0;
+  padding: 28px 32px;
+}
+.catalog-heading,
+.catalog-search,
+.catalog-pagination {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.catalog-heading {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.catalog-heading h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.catalog-search {
+  margin-bottom: 24px;
+}
+.sport-catalog-page input:not([type='checkbox']),
+.sport-catalog-page textarea {
+  display: block;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+}
+.catalog-search input {
+  width: 320px;
+}
+.catalog-list table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.catalog-list th,
+.catalog-list td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.catalog-list th {
+  color: var(--ink);
+  background: var(--page);
+  font-weight: 600;
+}
+.catalog-list th:nth-child(1) {
+  width: 23%;
+}
+.catalog-list th:nth-child(2) {
+  width: 31%;
+}
+.catalog-list th:nth-child(3) {
+  width: 12%;
+}
+.catalog-list th:nth-child(4) {
+  width: 10%;
+}
+.catalog-list--projects th:nth-child(1) {
+  width: 20%;
+}
+.catalog-list--projects th:nth-child(2) {
+  width: 28%;
+}
+.catalog-list--projects th:nth-child(3) {
+  width: 10%;
+}
+.catalog-list--projects th:nth-child(4) {
+  width: 8%;
+}
+.catalog-actions {
+  white-space: nowrap;
+}
+.catalog-actions .el-button + .el-button {
+  margin-left: 8px;
+}
+.catalog-pagination {
+  justify-content: flex-end;
+  margin-top: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.catalog-editor {
+  max-width: 800px;
+}
+.catalog-editor fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.catalog-editor label:not(.catalog-confirm) {
+  display: block;
+  font-weight: 600;
+  margin: 22px 0 8px;
+}
+.catalog-editor input:not([type='checkbox']),
+.catalog-editor textarea {
+  width: 100%;
+}
+.catalog-editor input[readonly] {
+  background: var(--page);
+}
+.catalog-editor p {
+  line-height: 1.7;
+  margin: 10px 0;
+}
+.catalog-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0;
+}
+.catalog-confirm input {
+  accent-color: var(--brand);
+  width: 17px;
+  height: 17px;
+}
+.catalog-discard {
+  padding: 16px 0;
+}
+.sport-catalog-page :is(input, textarea, button):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}

@@ -1,0 +1,67 @@
+.venue-projects {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  text-align: left;
+}
+.venue-projects th,
+.venue-projects td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.venue-projects th {
+  font-weight: 600;
+}
+.venue-projects th:first-child {
+  width: 24%;
+}
+.venue-projects td:last-child {
+  width: 32%;
+}
+.venue-projects button {
+  max-width: 100%;
+  height: auto;
+  min-height: 40px;
+  white-space: normal;
+  text-align: left;
+}
+.venue-remove {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.venue-settings-page .visually-hidden {
+  venue: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.venue-settings-page .el-alert--success {
+  --el-alert-text-color: #285f1e;
+  color: #285f1e;
+}
+
+.venue-city-options {
+  list-style: none;
+  padding: 0;
+}
+.venue-city-options li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.venue-settings-page .el-alert--error {
+  --el-alert-text-color: #9c2929;
+  color: #9c2929;
+}

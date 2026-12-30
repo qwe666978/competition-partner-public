@@ -1,0 +1,24 @@
+.source-migration-page .breadcrumb,
+.source-migration-page .page-title-row p {
+  color: #586b88;
+}
+.source-migration-page .el-alert--success.is-light {
+  --el-color-success: #397528;
+}
+.migration-content h3 {
+  margin-top: 28px;
+}
+.migration-content li {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.migration-facts {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 12px 20px;
+  padding: 20px 0;
+}
+.migration-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

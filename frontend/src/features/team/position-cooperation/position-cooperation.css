@@ -1,0 +1,58 @@
+.position-cooperation-content {
+  max-width: 960px;
+}
+.position-cooperation-note {
+  max-width: 75ch;
+  color: #4b5e7b;
+}
+.position-cooperation-role {
+  margin: 28px 0;
+  padding: 20px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.position-cooperation-role legend {
+  padding-right: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.position-cooperation-label {
+  display: grid;
+  gap: 8px;
+  max-width: 560px;
+}
+.position-cooperation-content .native-control {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  color: var(--ink);
+  font: inherit;
+}
+.position-cooperation-content .field-help {
+  color: #526179;
+  max-width: 75ch;
+}
+.position-cooperation-errors {
+  color: #a72b2b;
+  max-width: 75ch;
+}
+.position-cooperation-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 28px;
+}
+.position-cooperation-snapshot {
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.position-cooperation-snapshot h5 {
+  font-size: 1rem;
+  margin: 18px 0 10px;
+}

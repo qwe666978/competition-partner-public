@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.cache/
+playwright-report/
+# Generated local browser captures and reports, excluded by the root .gitignore.
+output/playwright/
+test-results/
+package-lock.json

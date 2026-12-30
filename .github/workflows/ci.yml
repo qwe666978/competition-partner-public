@@ -1,0 +1,141 @@
+name: quality
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.21.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: microsoft
+          java-version: '17.0.20'
+          cache: maven
+      - name: Frontend quality
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run format:check
+          npm run typecheck
+          npm test
+          npm run build
+          npm audit --audit-level=low
+      - name: Install Chromium for the assistant integration test and browser suite
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Provision isolated MySQL instances with separate runtime and migration accounts
+        shell: bash
+        run: |
+          set -euo pipefail
+          root_password=$(openssl rand -hex 32)
+          app_password=$(openssl rand -hex 32)
+          migration_password=$(openssl rand -hex 32)
+          for value in "$root_password" "$app_password" "$migration_password"; do echo "::add-mask::$value"; done
+          # The migration tests require a fresh schema. The application tests
+          # check @@port as well as DB_URL. The browser starts with its own data.
+          for port in 13316 13318 13306; do
+            name="cp-mysql-$port"
+            if [ "$port" = 13306 ]; then name=cp-mysql; fi
+            docker run -d --name "$name" -p "127.0.0.1:$port:$port" \
+              -e MYSQL_ROOT_PASSWORD="$root_password" mysql:8.0.46 \
+              --port="$port" --skip-log-bin --mysqlx=0
+            ready=false
+            for i in $(seq 1 60); do
+              if docker exec -e MYSQL_PWD="$root_password" "$name" mysql -uroot --protocol=TCP \
+                -h127.0.0.1 -P "$port" -Nse 'SELECT @@port' 2>/dev/null | grep -qx "$port"; then
+                ready=true
+                break
+              fi
+              sleep 2
+            done
+            if [ "$ready" != true ]; then echo "$name failed to become ready"; exit 1; fi
+            docker exec -i -e MYSQL_PWD="$root_password" "$name" mysql -uroot <<SQL
+          CREATE DATABASE competition_partner_test CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+          CREATE USER 'cp_app'@'%' IDENTIFIED BY '$app_password';
+          CREATE USER 'cp_migrator'@'%' IDENTIFIED BY '$migration_password';
+          GRANT SELECT,INSERT,UPDATE,DELETE ON competition_partner_test.* TO 'cp_app'@'%';
+          GRANT ALL PRIVILEGES ON competition_partner_test.* TO 'cp_migrator'@'%';
+          SQL
+          done
+          {
+            echo 'SPRING_PROFILES_ACTIVE=local'
+            echo 'DB_URL=jdbc:mysql://127.0.0.1:13318/competition_partner_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true'
+            echo 'DB_USER=cp_app'
+            echo "DB_PASSWORD=$app_password"
+            echo 'DB_MIGRATION_USER=cp_migrator'
+            echo "DB_MIGRATION_PASSWORD=$migration_password"
+          } >> "$GITHUB_ENV"
+      - name: Verify migrations on an empty instance, then exercise the two dedicated sport suites
+        working-directory: backend
+        run: |
+          export DB_URL="${DB_URL/:13318/:13316}"
+          export SPRING_DATASOURCE_USERNAME="$DB_USER" SPRING_DATASOURCE_PASSWORD="$DB_PASSWORD"
+          export SPRING_FLYWAY_USER="$DB_MIGRATION_USER" SPRING_FLYWAY_PASSWORD="$DB_MIGRATION_PASSWORD"
+          mvn -B -ntp test-compile failsafe:integration-test failsafe:verify \
+            -Dit.test=AAGameCatalogMigrationIT -Dspring.flyway.target=100
+          mvn -B -ntp failsafe:integration-test failsafe:verify \
+            -Dit.test=PersonalSportLevelApiIT,SportLevelScaleApiIT
+          docker stop cp-mysql-13316
+      - name: Backend compile, unit and real MySQL integration tests
+        working-directory: backend
+        run: |
+          export ESPORTS_ENABLED=true
+          export ASSISTANT_TEST_OUTPUT="$RUNNER_TEMP/assistant-browser"
+          export EVIDENCE_LOCAL_ROOT="$RUNNER_TEMP/test-evidence"
+          # The three suites above must only run on their dedicated database.
+          mvn -B -ntp verify -Dspring.test.context.cache.maxSize=3 \
+            "-Dassistant.project.root=$GITHUB_WORKSPACE" \
+            '-Dit.test=IT*,*IT,*ITCase,!AAGameCatalogMigrationIT,!PersonalSportLevelApiIT,!SportLevelScaleApiIT'
+          docker stop cp-mysql-13318
+      - name: Backend dependency inventory
+        working-directory: backend
+        run: |
+          mkdir -p ../.local
+          mvn -B -ntp dependency:list -DoutputFile=../.local/backend-dependencies.txt
+      - name: Backend public vulnerability database check
+        shell: pwsh
+        run: ./scripts/check-backend-dependencies.ps1
+      - name: Browser test environment
+        working-directory: backend
+        run: |
+          export DB_URL="${DB_URL/:13318/:13306}"
+          echo "DB_URL=$DB_URL" >> "$GITHUB_ENV"
+          export EVIDENCE_LOCAL_ROOT="$RUNNER_TEMP/browser-evidence"
+          export PRIVATE_REVIEWS_ENABLED=true REVIEW_SCORE_SHARING_ENABLED=true
+          export SERVER_PORT=18080
+          java -jar target/competition-partner-0.1.0-SNAPSHOT.jar > ../.local/backend-ci.log 2>&1 &
+          ready=false
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:18080/actuator/health >/dev/null; then ready=true; break; fi
+            sleep 2
+          done
+          if [ "$ready" != true ]; then echo 'Backend readiness failed'; exit 1; fi
+      - name: Prepare isolated reviewers
+        shell: pwsh
+        run: |
+          ./scripts/setup-local-reviewer.ps1 -Ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./scripts/setup-local-reviewer.ps1 -Ci -AppealReviewer
+      - name: Browser tests
+        working-directory: frontend
+        run: |
+          # The setup used a real registration slot; let that window end before the full suite.
+          sleep 60
+          npm run test:e2e -- --forbid-only

@@ -1,0 +1,11 @@
+.sport-venue-page .el-alert--success {
+  --el-alert-text-color: #285f1e;
+  color: #285f1e;
+}
+.sport-venue-page .el-alert--error {
+  --el-alert-text-color: #9c2929;
+  color: #9c2929;
+}
+.sport-venue-page .venue-cities th {
+  width: 25%;
+}

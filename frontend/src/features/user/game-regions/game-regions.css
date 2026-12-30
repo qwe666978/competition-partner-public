@@ -1,0 +1,50 @@
+.region-projects {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  text-align: left;
+}
+.region-projects th,
+.region-projects td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.region-projects th {
+  font-weight: 600;
+}
+.region-projects th:first-child {
+  width: 24%;
+}
+.region-projects td:last-child {
+  width: 32%;
+}
+.region-projects button {
+  max-width: 100%;
+  height: auto;
+  min-height: 40px;
+  white-space: normal;
+  text-align: left;
+}
+.region-remove {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.region-settings-page .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.region-settings-page .el-alert--success {
+  --el-alert-text-color: #285f1e;
+  color: #285f1e;
+}

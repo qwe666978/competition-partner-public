@@ -1,0 +1,83 @@
+// Test fixtures only; not real competitions, users or skill assessments.
+import type { RecruitmentDraft } from './api'
+import type { PublicCompetition } from '../../competition/moderation/types'
+import type { ProfileOptions } from '../../user/matching-profile/types'
+export const draft: RecruitmentDraft = {
+  team: {
+    id: '11',
+    scopeId: '21',
+    competitionRevisionId: '31',
+    name: '演示私有团队',
+    goal: '测试目标',
+    capacity: 3,
+    recruitmentDeadline: '2099-01-01T00:00:00.123456Z',
+    reviewStatus: 'DRAFT',
+    recruitmentStatus: 'OPEN',
+    lifecycle: 'ACTIVE',
+    version: 1,
+    memberCount: 1,
+    createdAt: '2026-11-11T00:00:00Z',
+    endedAt: null,
+    endReason: null,
+  },
+  cooperationMode: 'ONLINE',
+  cityText: null,
+  captainPositionCode: 'DEV',
+  positions: [
+    {
+      id: '41',
+      code: 'DEV',
+      title: '开发',
+      targetCount: 3,
+      memberCount: 1,
+      requirementsText: null,
+      skills: [{ skillId: 4, requiredLevel: 3, importance: 2, hardRequired: true }],
+    },
+  ],
+}
+export const source: PublicCompetition = {
+  id: '21',
+  revisionId: '31',
+  revisionNo: 1,
+  identity: {
+    seriesName: '演示',
+    organizer: '演示',
+    editionCode: 'test',
+    editionName: '演示届次',
+    scopeCode: 'MAIN',
+    scopeName: null,
+  },
+  content: {
+    title: '非真实赛事',
+    categoryCode: 'TECHNOLOGY',
+    summary: '测试',
+    eligibilityText: '<img src=x onerror=alert(1)>',
+    entryMode: 'TEAM',
+    minMembers: 2,
+    maxMembers: 5,
+    locationMode: 'ONLINE',
+    locationText: null,
+    registrationOpensAt: null,
+    registrationClosesAt: '2099-02-01T00:00:00Z',
+    startsAt: null,
+    endsAt: null,
+    timeZone: 'Asia/Shanghai',
+    announcementUrl: null,
+    registrationUrl: null,
+    sourceObservedAt: null,
+  },
+  announcementHost: null,
+  registrationHost: null,
+  sourceVerifiedAt: '2026-11-11T00:00:00Z',
+  registrationStatus: 'UNKNOWN',
+  evaluatedAt: '2026-11-11T00:00:00Z',
+  links: [],
+}
+export const options: ProfileOptions = {
+  domains: [],
+  levels: [],
+  cooperationModes: [],
+  goals: [],
+  cooperationPreferences: [],
+  skills: [{ id: '4', domain: 'TECHNOLOGY', code: 'JAVA', name: 'Java' }],
+}

@@ -1,0 +1,83 @@
+.discovery-search {
+  margin-bottom: 24px;
+}
+.discovery-filters {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.discovery-filters label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  justify-content: end;
+  gap: 8px;
+  font-weight: 600;
+}
+.discovery-filters input,
+.discovery-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color, #d9e0ec);
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  color: inherit;
+}
+.discovery-filters .team-filter {
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+  align-self: end;
+  min-height: 44px;
+  cursor: pointer;
+}
+.discovery-filters input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--brand);
+}
+.team-ready {
+  display: inline-block;
+  margin-inline-start: 12px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #e6f6ee;
+  color: #156744;
+  font-size: 13px;
+  line-height: 1.65;
+  vertical-align: middle;
+}
+.discovery-search .field-hint {
+  margin: 14px 0 0;
+  color: #50627d;
+}
+.discovery-actions .el-button + .el-button {
+  margin-left: 0;
+}
+.discovery-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+.favorite-control {
+  margin: 20px 0;
+}
+.favorite-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.favorite-list li {
+  padding: 22px 0;
+  border-bottom: 1px solid #e6eaf2;
+  overflow-wrap: anywhere;
+}
+.favorite-list li small {
+  margin-right: 20px;
+}
+.favorite-list li h2 {
+  margin-bottom: 10px;
+}

@@ -1,0 +1,71 @@
+.sport-level-scales > p {
+  max-width: 75ch;
+  line-height: 1.7;
+}
+.sport-level-scales .feedback-alert.el-alert--success {
+  --el-alert-text-color: #285f1e;
+  color: #285f1e;
+}
+.sport-level-scales .feedback-alert.el-alert--error {
+  --el-alert-text-color: #9c2929;
+  color: #9c2929;
+}
+.sport-level-scales .scale-list th:nth-child(1) {
+  width: 24%;
+}
+.sport-level-scales .scale-list th:nth-child(2) {
+  width: 30%;
+}
+.sport-level-scales .scale-list th:nth-child(3) {
+  width: 10%;
+}
+.sport-level-scales .scale-list th:nth-child(4) {
+  width: 12%;
+}
+.scale-definition h3 {
+  margin-top: 28px;
+  font-size: 18px;
+}
+.scale-definition ol,
+.scale-saved-levels {
+  padding-left: 24px;
+}
+.scale-definition li {
+  margin: 20px 0;
+  padding: 0 0 18px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.scale-level-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.scale-level-fields > div {
+  min-width: 0;
+}
+.scale-editor .scale-level-fields label {
+  margin-top: 0;
+}
+.scale-order-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.scale-order-actions .el-button + .el-button {
+  margin-left: 0;
+}
+.scale-count {
+  margin-left: 16px;
+}
+.scale-saved-levels li {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.sport-catalog-page .catalog-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sport-catalog-page .catalog-project-actions .el-button + .el-button {
+  margin-left: 0;
+}

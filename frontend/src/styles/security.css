@@ -1,0 +1,49 @@
+.security-card {
+  padding: 30px 34px;
+}
+.session-summary h2,
+.security-section h2 {
+  font-size: 18px;
+}
+.session-summary dl {
+  display: flex;
+  gap: 65px;
+  margin: 20px 0 14px;
+}
+.session-summary dt {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.session-summary dd {
+  color: var(--ink);
+  font-size: 14px;
+}
+.session-summary p,
+.security-section > p,
+.security-footer-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.security-section {
+  border-top: 1px solid var(--line);
+  padding: 27px 0;
+}
+.security-section > p {
+  margin: 8px 0 22px;
+}
+.security-section .account-form {
+  max-width: 520px;
+}
+.security-section fieldset {
+  display: grid;
+  gap: 18px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.security-footer-note {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}

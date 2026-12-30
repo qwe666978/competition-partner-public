@@ -1,0 +1,13 @@
+# Explicit local-only account slice. This is not an email or age verification service.
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+app:
+  local-account-mode: true
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
