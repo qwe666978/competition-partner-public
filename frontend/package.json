@@ -9,7 +9,7 @@
   },
   "overrides": {
     "minimatch": "11.0.30",
-    "glob": "14.0.9"
+    "glob": "15.0.14"
   },
   "scripts": {
     "dev": "vite",
